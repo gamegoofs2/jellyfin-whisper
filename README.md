@@ -63,8 +63,10 @@ When the upstream digest changes:
 
 1. Both Dockerfile stages use the same immutable upstream digest. A moving
    `latest` tag cannot cause the stages to use different Jellyfin versions.
-2. Native amd64 and arm64 jobs build and check Whisper, Jellyfin, and FFmpeg.
-3. Tested candidates are pushed with distinct run and architecture tags.
+2. Native amd64 and arm64 jobs build OCI-format candidates and check FFmpeg.
+3. Candidates are pushed with distinct run and architecture tags. The jobs
+   pull them by their published digests, check Whisper, and start Jellyfin
+   to verify its HTTP health endpoint.
 4. Only after both jobs succeed does the publish job assemble the public
    multi-platform `latest` tag and a unique rollback tag.
 
