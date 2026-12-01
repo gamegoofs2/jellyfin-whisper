@@ -1,0 +1,14 @@
+# Set JELLYFIN_IMAGE in .env to the public image published by your repository.
+# For an existing Jellyfin deployment, retain your current mounts, devices,
+# network settings, and user configuration; change its image and add /models.
+services:
+  jellyfin:
+    image: ${JELLYFIN_IMAGE:?Set JELLYFIN_IMAGE in .env}
+    restart: unless-stopped
+    ports:
+      - "8096:8096"
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - ./models:/models:ro
+      - /path/to/test-media:/media:rw
