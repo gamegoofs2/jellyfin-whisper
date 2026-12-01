@@ -192,7 +192,7 @@ repository are MIT licensed. Distributed components retain their own licenses:
 - [Jellyfin Whisper plugin](https://github.com/electrovir/jellyfin-whisper) — GPL-3.0;
   installed separately, not included in this image.
 
-Whisper and ggml notices are copied into `/usr/share/doc/whisper.cpp/`.
+The upstream MIT notice is copied into `/usr/share/doc/whisper.cpp/`.
 Jellyfin remains provided by the official base image. Source links and
 immutable upstream image metadata are included for traceability; this
 repository's license does not relicense those components or model weights.

@@ -31,9 +31,8 @@ RUN apt-get update \
 
 COPY --from=whisper-builder /src/whisper/build/bin/whisper-cli /usr/local/bin/whisper-cli
 
-# Retain component license notices alongside the added executable.
+# Retain the upstream license notice alongside the added executable.
 COPY --from=whisper-builder /src/whisper/LICENSE /usr/share/doc/whisper.cpp/LICENSE
-COPY --from=whisper-builder /src/whisper/ggml/LICENSE /usr/share/doc/whisper.cpp/GGML-LICENSE
 
 ARG WHISPER_VERSION=v1.9.6
 LABEL io.github.jellyfin-whisper.whisper-version="${WHISPER_VERSION}"
