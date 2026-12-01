@@ -106,7 +106,14 @@ jobs:
           IMAGE: ${{ needs.check.outputs.image }}:build-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.arch }}
         run: |
           docker run --rm --entrypoint /usr/local/bin/whisper-cli "$IMAGE" --help
-          docker run --rm "$IMAGE" --version
+          # Jellyfin prints its version but exits 1 for --version. Verify an
+          # actual server startup instead of treating that exit as a failure.
+          trap 'docker logs jellyfin-smoke; docker rm --force --volumes jellyfin-smoke' EXIT
+          docker run --detach --name jellyfin-smoke \
+            --publish 127.0.0.1:8096:8096 "$IMAGE"
+          curl --fail --silent --show-error --max-time 2 \
+            --retry 30 --retry-delay 2 --retry-connrefused \
+            http://127.0.0.1:8096/health
       - name: Push tested candidate
         if: github.event_name != 'pull_request'
         env:
